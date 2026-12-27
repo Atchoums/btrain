@@ -111,6 +111,80 @@ p{margin:0}
 .exo-add{width:100%;margin-top:16px;min-height:54px}
 @media(max-width:680px){.exo-layout{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.anim-controls{display:none}}
+
+/* DIFFICULTÉ */
+.diff-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--dark);color:var(--on-dark);border-radius:22px;padding:16px 18px;margin-bottom:14px}
+.diff-label{min-width:180px;flex:1}
+.diff-label h3{font-size:28px;font-weight:700}
+.diff-label p{color:var(--muted-dark);font-size:13.5px;line-height:1.45;margin-top:2px}
+.diff-seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.diff-seg button{border:1.5px solid #39423d;background:transparent;color:var(--muted-dark);border-radius:14px;min-height:54px;padding:8px 15px;font-weight:800;font-size:15px}
+.diff-seg button small{display:block;font-size:12px;font-weight:700}
+.diff-seg button:hover{border-color:var(--on-dark);color:var(--on-dark)}
+.diff-seg button.on{background:var(--lime);color:#141a08;border-color:var(--lime)}
+/* SÉANCE PERSONNALISÉE */
+.builder{display:grid;grid-template-columns:.92fr 1.08fr;gap:16px;align-items:start}
+.builder-panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.builder-panel h3{font-size:29px;font-weight:700}
+.builder-panel .hint{color:var(--muted);font-size:14px;line-height:1.5;margin-top:4px}
+.pick-search{margin-top:14px}
+.pick-list{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow:auto;padding-right:4px;margin-top:12px}
+.pick-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:8px 10px;background:var(--bg)}
+.pick-fig{width:72px;height:50px;flex:none;background:var(--surface2);border-radius:10px;display:grid;place-items:center;color:var(--ink)}
+.pick-fig svg{width:62px;height:auto}
+.pick-info{flex:1;min-width:0}
+.pick-info b{display:block;font-size:15.5px}
+.pick-info span{color:var(--muted);font-size:12.5px}
+.pick-count{background:var(--accent);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.title-label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+.title-input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:11px 15px;font-size:16px}
+.custom-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:16px 0 4px}
+.setting{background:var(--surface2);border-radius:16px;padding:12px 14px}
+.setting.dim{opacity:.45}
+.setting-label{display:block;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.stepper{display:inline-flex;align-items:center;gap:7px}
+.stepper button{width:42px;height:42px;flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font-size:20px;font-weight:800;line-height:1}
+.stepper button:active{transform:scale(.94)}
+.stepper input{width:58px;min-height:42px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:center;font-weight:800;font-size:16px;padding:6px 2px}
+.setting-val{min-width:52px;text-align:center;font-weight:800;font-size:18px}
+.stepper .unit{color:var(--muted);font-weight:700;font-size:13.5px}
+.apply-rest{border:0;background:transparent;color:var(--teal);font-weight:800;font-size:13px;padding:8px 0 0;min-height:36px;text-align:left}
+.apply-rest:disabled{opacity:.4;cursor:not-allowed}
+.custom-list{margin-top:14px}
+.custom-empty{border:2px dashed var(--line);border-radius:18px;padding:26px 20px;text-align:center;color:var(--muted);line-height:1.55;font-size:15px}
+.custom-row{border:1.5px solid var(--line);border-radius:18px;padding:13px 15px;margin-bottom:10px;background:var(--bg)}
+.custom-row-head{display:flex;align-items:center;gap:12px}
+.custom-fig{width:72px;height:50px;flex:none;background:var(--surface2);border-radius:10px;display:grid;place-items:center;color:var(--ink)}
+.custom-fig svg{width:62px;height:auto}
+.custom-info{flex:1;min-width:0}
+.custom-info b{display:block;font-size:16.5px}
+.custom-info span{color:var(--muted);font-size:12.5px}
+.row-actions{display:flex;gap:5px;flex:none}
+.row-actions button{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;font-size:16px;font-weight:800}
+.row-actions button:disabled{opacity:.35;cursor:not-allowed}
+.row-actions button.del{color:var(--accent)}
+.custom-controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-top:12px}
+.ctl-group>span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.type-seg{display:inline-flex;background:var(--surface2);border-radius:999px;padding:4px}
+.type-seg button{border:0;background:transparent;color:var(--muted);border-radius:999px;min-height:40px;padding:8px 14px;font-weight:800;font-size:13.5px}
+.type-seg button.on{background:var(--dark);color:var(--lime)}
+@media (prefers-color-scheme:dark){.type-seg button.on{background:var(--lime);color:#141a08}}
+.builder-summary{background:var(--dark);color:var(--on-dark);border-radius:16px;padding:15px 18px;margin-top:16px;font-size:15px;line-height:1.5}
+.builder-summary b{color:var(--lime);font-family:"Barlow Condensed",sans-serif;font-size:24px;vertical-align:-2px}
+.builder-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.builder-actions .btn{flex:1;min-height:56px;font-size:17px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:900px){.builder{grid-template-columns:1fr}.pick-list{max-height:430px}}
+@media(max-width:640px){
+  .sheet .level-seg{grid-template-columns:repeat(3,1fr)}
+  .sheet .level-seg button{font-size:13.5px;padding-inline:2px;white-space:nowrap}
+  .diff-seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .diff-seg button{font-size:13.5px;padding:8px 4px;white-space:nowrap}
+  .diff-seg button small{font-size:11px}
+  .builder-panel{padding:18px}
+  .custom-fig,.pick-fig{width:58px;height:44px}
+  .row-actions button{width:37px;height:37px}
+}
 /* SECTIONS */
 section.block{padding:58px 0 8px}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
@@ -186,6 +260,7 @@ footer b{color:var(--ink)}
 .tray{display:none;position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:min(680px,calc(100% - 28px));background:var(--dark);color:var(--on-dark);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;align-items:center;gap:12px;animation:trayIn .3s cubic-bezier(.2,.9,.25,1)}
 @keyframes trayIn{from{transform:translate(-50%,140%)}to{transform:translate(-50%,0)}}
 .tray.show{display:flex;transform:translate(-50%,0)}
+.tray.tray-hidden{display:none!important}
 .tray-info{flex:1;min-width:0}
 .tray-info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tray-info span{font-size:13px;color:var(--muted-dark)}
@@ -202,7 +277,7 @@ footer b{color:var(--ink)}
 .icon-btn{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;font-size:20px}
 .sheet-meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .pill{background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px}
-.level-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);border-radius:16px;padding:6px;margin-bottom:20px}
+.level-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--surface2);border-radius:16px;padding:6px;margin-bottom:20px}
 .level-seg button{border:0;background:transparent;color:var(--muted);border-radius:12px;min-height:48px;font-weight:800;font-size:15px;padding:8px 4px}
 .level-seg button small{display:block;font-size:12px;font-weight:600}
 .level-seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.12)}
@@ -308,6 +383,7 @@ footer b{color:var(--ink)}
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="#seances">Séances</a>
+      <a href="#perso">Ma séance</a>
       <a href="#exercices">Exercices</a>
       <a href="#semaine">Semaine type</a>
       <a href="#fil-rouge">Fil rouge</a>
@@ -320,12 +396,13 @@ footer b{color:var(--ink)}
   <div class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="proto-tag"><i></i>Prototype v0.2 — bonhomme animé</span>
+        <span class="proto-tag"><i></i>Prototype v0.3 — difficultés &amp; séance perso</span>
         <h1>Ton salon.<br><span class="hl">Ton coach.</span><br><span class="outline">Sans équipement.</span></h1>
-        <p class="hero-sub">Des séances guidées au poids du corps — pompes, planche, squats, fentes — avec minuteur, temps de repos et enchaînement automatique des exercices. Tu appuies sur «&nbsp;Commencer&nbsp;», tu suis le rythme — et le petit bonhomme te montre chaque posture en mouvement, en boucle.</p>
+        <p class="hero-sub">Des séances guidées au poids du corps — pompes, planche, squats, fentes — avec minuteur, temps de repos et enchaînement automatique des exercices. Tu appuies sur «&nbsp;Commencer&nbsp;», tu suis le rythme — et le petit bonhomme te montre chaque posture en mouvement, en boucle. Règle la difficulté pour plus de répétitions, ou compose ta propre séance exercice par exercice.</p>
         <div class="hero-cta">
           <button class="btn btn-accent" id="heroStart" type="button">▶&nbsp; Séance du jour</button>
           <a class="btn btn-ghost" href="#seances">Voir les séances</a>
+          <a class="btn btn-ghost" href="#perso">+ Créer ma séance</a>
         </div>
         <div class="hero-stats">
           <div><b id="statWorkouts">6</b><span>séances guidées</span></div>
@@ -346,22 +423,93 @@ footer b{color:var(--ink)}
   <section class="block wrap" id="seances">
     <div class="sec-head">
       <h2>Choisis ta séance</h2>
-      <p>Chaque séance enchaîne exercices et repos automatiquement. Ouvre le détail pour ajuster l'intensité avant de partir.</p>
+      <p>Choisis d'abord ta difficulté : elle ajuste les répétitions et les durées de toutes les séances. Ouvre le détail pour voir le programme complet avant de partir.</p>
+    </div>
+    <div class="diff-bar" role="group" aria-label="Choisir la difficulté des séances">
+      <div class="diff-label">
+        <h3>Difficulté</h3>
+        <p id="diffHint">Standard — répétitions et durées comme prévu.</p>
+      </div>
+      <div class="diff-seg" id="diffSeg">
+        <button type="button" data-diff="0.6">Découverte<small>−40 % de reps</small></button>
+        <button type="button" data-diff="0.8">Facile<small>−20 % de reps</small></button>
+        <button type="button" data-diff="1" class="on">Standard<small>comme prévu</small></button>
+        <button type="button" data-diff="1.35">Intense<small>+35 % de reps</small></button>
+        <button type="button" data-diff="1.7">Expert<small>+70 % de reps</small></button>
+      </div>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filtrer les séances"></div>
     <div class="grid" id="workoutGrid"></div>
 
     <div class="how" aria-label="Comment ça marche">
-      <div><b class="num">1</b><h3>Choisis</h3><p>Une séance selon ton temps, ton niveau et la zone que tu veux travailler.</p></div>
+      <div><b class="num">1</b><h3>Choisis</h3><p>Ta difficulté et une séance selon ton temps et la zone à travailler — ou compose la tienne de A à Z.</p></div>
       <div><b class="num">2</b><h3>Suis le rythme</h3><p>Le minuteur enchaîne exercices et repos, le bonhomme animé te montre la posture, et un bip marque chaque transition.</p></div>
-      <div><b class="num">3</b><h3>Progresse</h3><p>Monte l'intensité quand ça devient facile : les répétitions et les durées s'ajustent d'un cran.</p></div>
+      <div><b class="num">3</b><h3>Progresse</h3><p>Monte la difficulté quand ça devient facile — Découverte, Facile, Standard, Intense, Expert : les répétitions suivent.</p></div>
+    </div>
+  </section>
+
+
+  <section class="block wrap" id="perso">
+    <div class="sec-head">
+      <h2>Séance personnalisée</h2>
+      <p>Ton programme, tes règles : choisis les exercices, fixe les répétitions (ou les secondes) et la pause après chacun, ajoute des tours si tu veux. Le bonhomme animé et le minuteur s'occupent du reste.</p>
+    </div>
+    <div class="builder">
+      <div class="builder-panel">
+        <h3>1 · Choisis tes exercices</h3>
+        <p class="hint">Touche « + Ajouter » pour chaque exercice. Tu peux ajouter le même plusieurs fois, par exemple des pompes au début et à la fin.</p>
+        <label class="search pick-search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="pickSearch" type="search" placeholder="Chercher un exercice, un muscle…" aria-label="Chercher un exercice à ajouter">
+        </label>
+        <div class="pick-list" id="pickList"></div>
+      </div>
+      <div class="builder-panel">
+        <h3>2 · Règle répétitions &amp; pauses</h3>
+        <p class="hint">Tes chiffres sont utilisés tels quels pendant la séance — la difficulté globale ne les modifie pas.</p>
+        <label class="title-label" for="customTitle">Nom de ta séance (optionnel)</label>
+        <input class="title-input" id="customTitle" type="text" maxlength="40" placeholder="Ex. : Mon circuit du dimanche">
+        <div class="custom-settings" id="customSettings">
+          <div class="setting">
+            <span class="setting-label">Tours</span>
+            <div class="stepper">
+              <button type="button" data-setting="rounds" data-dir="-1" aria-label="Un tour de moins">−</button>
+              <span class="setting-val" id="roundsVal">1</span>
+              <button type="button" data-setting="rounds" data-dir="1" aria-label="Un tour de plus">+</button>
+            </div>
+          </div>
+          <div class="setting dim" id="roundRestSetting">
+            <span class="setting-label">Pause entre les tours</span>
+            <div class="stepper">
+              <button type="button" data-setting="roundRest" data-dir="-1" aria-label="Pause entre les tours plus courte">−</button>
+              <span class="setting-val" id="roundRestVal">30 s</span>
+              <button type="button" data-setting="roundRest" data-dir="1" aria-label="Pause entre les tours plus longue">+</button>
+            </div>
+          </div>
+          <div class="setting">
+            <span class="setting-label">Pause par défaut</span>
+            <div class="stepper">
+              <button type="button" data-setting="defaultRest" data-dir="-1" aria-label="Pause par défaut plus courte">−</button>
+              <span class="setting-val" id="defaultRestVal">20 s</span>
+              <button type="button" data-setting="defaultRest" data-dir="1" aria-label="Pause par défaut plus longue">+</button>
+            </div>
+            <button type="button" class="apply-rest" id="applyRest" disabled>Appliquer à tous les exercices</button>
+          </div>
+        </div>
+        <div class="custom-list" id="customList"></div>
+        <p class="builder-summary" id="customSummary" aria-live="polite"></p>
+        <div class="builder-actions">
+          <button class="btn btn-soft" id="customClear" type="button" disabled>Tout effacer</button>
+          <button class="btn btn-accent" id="customStart" type="button" disabled>▶ Lancer ma séance</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="block wrap" id="exercices">
     <div class="sec-head">
       <h2>Bibliothèque d'exercices</h2>
-      <p>Les mouvements de base, sans équipement de sport — une chaise stable ou un mur suffisent pour deux d'entre eux. Le bonhomme joue chaque posture en boucle ; touche «&nbsp;Voir&nbsp;» pour le mouvement en grand, expliqué pas à pas. Ajoute-en plusieurs pour composer ta séance sur mesure.</p>
+      <p>Les mouvements de base, sans équipement de sport — une chaise stable ou un mur suffisent pour deux d'entre eux. Le bonhomme joue chaque posture en boucle ; touche «&nbsp;Voir&nbsp;» pour le mouvement en grand, expliqué pas à pas. Ajoute-en à ta séance personnalisée, puis règle répétitions et pauses à ton goût dans la section ci-dessus.</p>
     </div>
     <div class="lib-tools">
       <label class="search">
@@ -385,7 +533,7 @@ footer b{color:var(--ink)}
       <h2>Le fil rouge de l'année</h2>
       <p class="sub">Ce prototype est la première étape. L'objectif : le faire grandir séance après séance, puis le publier sur GitHub Pages pour l'avoir toujours sous la main, sur téléphone comme sur ordinateur.</p>
       <div class="steps">
-        <div class="step now"><span class="when">Maintenant — v0.2</span><h3>Le prototype</h3><p>Six séances guidées, minuteur, repos automatiques, séance sur mesure — et un bonhomme animé qui montre chaque posture en mouvement.</p></div>
+        <div class="step now"><span class="when">Maintenant — v0.3</span><h3>Le prototype</h3><p>Six séances guidées, cinq niveaux de difficulté, séance personnalisée réglable exercice par exercice — et un bonhomme animé qui montre chaque posture en mouvement.</p></div>
         <div class="step"><span class="when">Étape 2</span><h3>Publication</h3><p>Mise en ligne sur GitHub Pages, icône sur l'écran d'accueil du téléphone, utilisation hors connexion.</p></div>
         <div class="step"><span class="when">Étape 3</span><h3>Suivi</h3><p>Historique des séances, série de jours actifs et records personnels — planche la plus longue, pompes max.</p></div>
         <div class="step"><span class="when">Étape 4</span><h3>Programmes</h3><p>Plans de 4 à 8 semaines qui montent en charge progressivement, avec variantes débutant et avancé.</p></div>
@@ -401,6 +549,7 @@ footer b{color:var(--ink)}
 <!-- Barre séance sur mesure -->
 <div class="tray" id="tray" role="region" aria-label="Ta séance sur mesure">
   <div class="tray-info"><b id="trayTitle">Ta séance sur mesure</b><span id="traySub"></span></div>
+  <button class="tray-clear" id="trayEdit" type="button">Modifier</button>
   <button class="tray-clear" id="trayClear" type="button">Vider</button>
   <button class="btn btn-lime" id="trayStart" type="button">▶ Commencer</button>
 </div>
@@ -414,9 +563,11 @@ footer b{color:var(--ink)}
     </div>
     <div class="sheet-meta" id="sheetMeta"></div>
     <div class="level-seg" id="levelSeg" role="group" aria-label="Choisir l'intensité">
-      <button type="button" data-level="0.7">Facile<small>−30 %</small></button>
+      <button type="button" data-level="0.6">Découverte<small>−40 %</small></button>
+      <button type="button" data-level="0.8">Facile<small>−20 %</small></button>
       <button type="button" data-level="1" class="on">Standard<small>comme prévu</small></button>
-      <button type="button" data-level="1.3">Intense<small>+30 %</small></button>
+      <button type="button" data-level="1.35">Intense<small>+35 %</small></button>
+      <button type="button" data-level="1.7">Expert<small>+70 %</small></button>
     </div>
     <div id="sheetSteps"></div>
     <button class="btn btn-accent" id="sheetStart" type="button">▶ Commencer la séance</button>
@@ -722,14 +873,59 @@ function scaledDose(dose, factor){
   if(dose.type==="time") return {type:"time", value:Math.max(10, Math.round(dose.value*factor/5)*5)};
   return {type:"reps", value:Math.max(4, Math.round(dose.value*factor))};
 }
+function keyOfStep(step){ return typeof step==="string" ? step : step.key; }
+function doseOfStep(step, factor){
+  if(typeof step==="string") return scaledDose(EXOS[step].dose, factor||1);
+  return {type:step.dose.type, value:step.dose.value}; /* séance perso : chiffres exacts */
+}
+function restOfStep(step, workout){
+  if(typeof step!=="string" && step.restAfter!=null) return step.restAfter;
+  return workout.rest;
+}
 function estSeconds(workout, factor){
   factor = factor||1;
-  var per = 0;
-  workout.steps.forEach(function(k){
-    var d = scaledDose(EXOS[k].dose, factor);
-    per += (d.type==="time" ? d.value : d.value*3) + workout.rest;
+  var total = 5; /* préparation */
+  for(var r=1; r<=workout.rounds; r++){
+    workout.steps.forEach(function(step, i){
+      var d = doseOfStep(step, factor);
+      total += d.type==="time" ? d.value : d.value*3;
+      var isLast = (r===workout.rounds && i===workout.steps.length-1);
+      if(!isLast){
+        total += (i===workout.steps.length-1)
+          ? (workout.roundRest!=null ? workout.roundRest : workout.rest)
+          : restOfStep(step, workout);
+      }
+    });
+  }
+  return Math.max(1, Math.round(total/60));
+}
+
+/* ---------- Difficulté globale : ajuste reps et durées partout ---------- */
+var DIFFS = [
+  {factor:0.6,  name:"Découverte", hint:"−40 % de répétitions et de durées. Parfait pour reprendre en douceur."},
+  {factor:0.8,  name:"Facile",     hint:"−20 % de répétitions et de durées, pour les jours sans."},
+  {factor:1,    name:"Standard",   hint:"Répétitions et durées comme prévu."},
+  {factor:1.35, name:"Intense",    hint:"+35 % de répétitions et de durées. Ça va piquer."},
+  {factor:1.7,  name:"Expert",     hint:"+70 % de répétitions et de durées. Pour les jours où tu te sens en feu."}
+];
+var difficulty = DIFFS[2];
+function diffByFactor(f){
+  for(var i=0;i<DIFFS.length;i++) if(Math.abs(DIFFS[i].factor-f)<0.001) return DIFFS[i];
+  return DIFFS[2];
+}
+function fmtFactor(f){ return "×"+String(f).replace(".",","); }
+function setDifficulty(factor){
+  difficulty = diffByFactor(factor);
+  Array.prototype.forEach.call($("diffSeg").children, function(b){
+    b.classList.toggle("on", Math.abs(parseFloat(b.dataset.diff)-difficulty.factor)<0.001);
   });
-  return Math.round((per*workout.rounds - workout.rest + 5)/60);
+  Array.prototype.forEach.call($("levelSeg").children, function(b){
+    b.classList.toggle("on", Math.abs(parseFloat(b.dataset.level)-difficulty.factor)<0.001);
+  });
+  $("diffHint").textContent = difficulty.name+" — "+difficulty.hint;
+  $("heroStart").innerHTML = "▶&nbsp; Séance du jour"+(difficulty.factor!==1 ? " · "+difficulty.name : "");
+  renderWorkouts();
+  renderWeek();
 }
 function fmtClock(sec){
   sec = Math.max(0, Math.round(sec));
@@ -789,11 +985,11 @@ function renderWorkouts(){
     card.className = "card";
     card.innerHTML =
       '<div class="card-art" style="background:'+w.color+'">'+
-        '<span class="mins">≈ '+estSeconds(w)+' min</span><span class="lvl">'+esc(w.level)+'</span>'+
+        '<span class="mins">≈ '+estSeconds(w, difficulty.factor)+' min</span><span class="lvl">'+esc(w.level)+'</span>'+
         '<span style="color:#fff">'+figUse(w.steps[0])+'</span>'+
       '</div>'+
       '<div class="card-body"><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p>'+
-        '<div class="card-meta"><span>'+w.steps.length+' exercices</span><span>'+w.rounds+' tour'+(w.rounds>1?"s":"")+'</span><span>Repos '+w.rest+' s</span></div>'+
+        '<div class="card-meta"><span>'+w.steps.length+' exercices</span><span>'+w.rounds+' tour'+(w.rounds>1?"s":"")+'</span><span>Repos '+w.rest+' s</span><span>Difficulté : '+difficulty.name+' '+fmtFactor(difficulty.factor)+'</span></div>'+
         '<div class="card-actions">'+
           '<button class="btn btn-lime" type="button" data-start="'+w.id+'">▶ Commencer</button>'+
           '<button class="btn btn-detail" type="button" data-detail="'+w.id+'">Détail</button>'+
@@ -801,7 +997,7 @@ function renderWorkouts(){
     grid.appendChild(card);
   });
   grid.querySelectorAll("[data-start]").forEach(function(b){
-    b.addEventListener("click", function(){ startWorkout(byId(b.dataset.start), 1); });
+    b.addEventListener("click", function(){ startWorkout(byId(b.dataset.start), difficulty.factor); });
   });
   grid.querySelectorAll("[data-detail]").forEach(function(b){
     b.addEventListener("click", function(){ openDetail(byId(b.dataset.detail)); });
@@ -820,14 +1016,18 @@ function workoutOfDay(){
   var id = WEEK[idx].workout || "reveil";
   return byId(id);
 }
-$("heroStart").addEventListener("click", function(){ startWorkout(workoutOfDay(), 1); });
+$("heroStart").addEventListener("click", function(){ startWorkout(workoutOfDay(), difficulty.factor); });
+$("diffSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-diff]"); if(!b) return;
+  setDifficulty(parseFloat(b.dataset.diff));
+});
 
 /* ---------- Détail séance ---------- */
 var detailWorkout = null, detailFactor = 1;
 function openDetail(w){
-  detailWorkout = w; detailFactor = 1;
+  detailWorkout = w; detailFactor = difficulty.factor;
   Array.prototype.forEach.call($("levelSeg").children, function(b){
-    b.classList.toggle("on", parseFloat(b.dataset.level)===1);
+    b.classList.toggle("on", Math.abs(parseFloat(b.dataset.level)-detailFactor)<0.001);
   });
   renderDetail();
   $("scrim").classList.add("open");
@@ -847,12 +1047,14 @@ function renderDetail(){
     '<span class="pill">'+esc(w.level)+'</span>'+
     '<span class="pill">'+w.rounds+' tour'+(w.rounds>1?"s":"")+'</span>'+
     '<span class="pill">Repos '+w.rest+' s entre exercices</span>'+
+    '<span class="pill">Difficulté : '+diffByFactor(detailFactor).name+' '+fmtFactor(detailFactor)+'</span>'+
     '<span class="pill">Sans équipement de sport</span>';
   var html = "";
   for(var r=1; r<=w.rounds; r++){
     if(w.rounds>1) html += '<h3 class="round-title">Tour '+r+' / '+w.rounds+'</h3>';
-    w.steps.forEach(function(k){
-      var ex = EXOS[k], d = scaledDose(ex.dose, detailFactor);
+    w.steps.forEach(function(step){
+      var k = keyOfStep(step);
+      var ex = EXOS[k], d = doseOfStep(step, detailFactor);
       html += '<button type="button" class="step-row" data-exo-row="'+k+'" aria-label="Voir le mouvement : '+esc(ex.name)+'"><span class="fig">'+figUse(k)+'</span>'+
         '<span class="info"><b>'+esc(ex.name)+'</b><span>'+esc(ex.muscle)+' · touche pour voir le mouvement</span></span>'+
         '<span class="dose">'+doseLabel(d)+'</span><span class="chev" aria-hidden="true">›</span></button>';
@@ -867,7 +1069,7 @@ function renderDetail(){
 $("levelSeg").addEventListener("click", function(e){
   var b = e.target.closest("button"); if(!b) return;
   detailFactor = parseFloat(b.dataset.level);
-  Array.prototype.forEach.call($("levelSeg").children, function(x){ x.classList.toggle("on", x===b); });
+  setDifficulty(detailFactor); /* le choix vaut aussi pour les cartes et la semaine */
   renderDetail();
 });
 $("sheetClose").addEventListener("click", closeDetail);
@@ -880,6 +1082,7 @@ $("sheetStart").addEventListener("click", function(){
 
 /* ---------- Bibliothèque + séance sur mesure ---------- */
 var custom = [];
+var customRounds = 1, customRoundRest = 30, customDefaultRest = 20;
 function renderLibrary(){
   var q = $("libSearch").value.trim().toLowerCase();
   var grid = $("libGrid");
@@ -894,7 +1097,7 @@ function renderLibrary(){
   }
   keys.forEach(function(k){
     var ex = EXOS[k];
-    var count = custom.filter(function(c){return c===k}).length;
+    var count = custom.filter(function(c){return c.key===k}).length;
     var el = document.createElement("article");
     el.className = "exo";
     el.innerHTML =
@@ -907,8 +1110,9 @@ function renderLibrary(){
   });
   grid.querySelectorAll("[data-add]").forEach(function(b){
     b.addEventListener("click", function(){
-      custom.push(b.dataset.add);
-      renderLibrary(); renderTray();
+      addCustom(b.dataset.add);
+      var again = $("libGrid").querySelector('[data-add="'+b.dataset.add+'"]');
+      if(again) again.focus({preventScroll:true});
     });
   });
   grid.querySelectorAll("[data-voir]").forEach(function(b){
@@ -919,24 +1123,210 @@ function renderLibrary(){
 $("libSearch").addEventListener("input", renderLibrary);
 renderLibrary();
 
+/* ---------- Séance personnalisée : composition réglable ---------- */
+var customUid = 0;
+function addCustom(key){
+  var ex = EXOS[key];
+  custom.push({uid:++customUid, key:key, type:ex.dose.type, value:ex.dose.value, rest:customDefaultRest});
+  syncCustom(true);
+}
+function customWorkout(){
+  var title = $("customTitle").value.trim();
+  return {id:"custom", title:title || "Séance sur mesure", rounds:customRounds,
+          rest:customDefaultRest, roundRest:customRoundRest,
+          steps:custom.map(function(c){
+            return {key:c.key, dose:{type:c.type, value:c.value}, restAfter:c.rest};
+          })};
+}
+function syncCustom(countsChanged){
+  renderCustomList();
+  renderTray();
+  if(countsChanged){ renderLibrary(); renderPicker(); }
+}
+function clampDose(c){
+  if(c.type==="reps") c.value = Math.min(200, Math.max(1, Math.round(c.value) || 1));
+  else c.value = Math.min(600, Math.max(5, Math.round((c.value || 5)/5)*5));
+  c.rest = Math.min(300, Math.max(0, Math.round((c.rest || 0)/5)*5));
+}
+function renderPicker(){
+  var q = $("pickSearch").value.trim().toLowerCase();
+  var list = $("pickList");
+  list.innerHTML = "";
+  var keys = Object.keys(EXOS).filter(function(k){
+    var ex = EXOS[k];
+    return !q || (ex.name+" "+ex.muscle+" "+ex.desc).toLowerCase().indexOf(q) !== -1;
+  });
+  if(!keys.length){
+    list.innerHTML = '<p class="empty">Aucun exercice ne correspond à « '+esc(q)+' ».</p>';
+    return;
+  }
+  keys.forEach(function(k){
+    var ex = EXOS[k];
+    var count = custom.filter(function(c){return c.key===k}).length;
+    var row = document.createElement("div");
+    row.className = "pick-row";
+    row.innerHTML = '<span class="pick-fig">'+figUse(k)+'</span>'+
+      '<span class="pick-info"><b>'+esc(ex.name)+(count ? '<span class="pick-count" title="Déjà dans ta séance">×'+count+'</span>' : "")+'</b>'+
+      '<span>'+esc(ex.muscle)+' · base '+doseLabel(ex.dose)+'</span></span>'+
+      '<button class="add-btn" type="button" data-pick-add="'+k+'" aria-label="Ajouter '+esc(ex.name)+' à ma séance">+ Ajouter</button>';
+    list.appendChild(row);
+  });
+  list.querySelectorAll("[data-pick-add]").forEach(function(b){
+    b.addEventListener("click", function(){
+      addCustom(b.dataset.pickAdd);
+      var again = $("pickList").querySelector('[data-pick-add="'+b.dataset.pickAdd+'"]');
+      if(again) again.focus({preventScroll:true});
+    });
+  });
+  scanFigures();
+}
+$("pickSearch").addEventListener("input", renderPicker);
+
+function renderSummary(){
+  var el = $("customSummary");
+  if(!custom.length){
+    el.innerHTML = "Ajoute au moins un exercice pour pouvoir lancer ta séance.";
+    return;
+  }
+  var reps = 0, secs = 0;
+  custom.forEach(function(c){ if(c.type==="reps") reps += c.value; else secs += c.value; });
+  reps *= customRounds; secs *= customRounds;
+  var parts = [custom.length+" exercice"+(custom.length>1?"s":""),
+               customRounds+" tour"+(customRounds>1?"s":"")];
+  if(reps) parts.push(reps+" répétitions au total");
+  if(secs) parts.push(secs+" s de positions");
+  parts.push("pauses comprises");
+  el.innerHTML = "<b>≈ "+estSeconds(customWorkout(), 1)+" min</b> · "+parts.join(" · ");
+}
+function renderCustomList(){
+  var list = $("customList");
+  if(!custom.length){
+    list.innerHTML = '<div class="custom-empty">Aucun exercice pour l’instant.<br>Ajoute-en depuis la liste ci-contre — ou depuis la bibliothèque plus bas — puis règle ici les répétitions et les pauses.</div>';
+  }else{
+    list.innerHTML = custom.map(function(c, i){
+      var ex = EXOS[c.key];
+      return '<div class="custom-row" data-uid="'+c.uid+'">'+
+        '<div class="custom-row-head"><span class="custom-fig">'+figUse(c.key)+'</span>'+
+        '<span class="custom-info"><b>'+(i+1)+'. '+esc(ex.name)+'</b><span>'+esc(ex.muscle)+'</span></span>'+
+        '<span class="row-actions">'+
+          '<button type="button" data-act="up"'+(i===0?" disabled":"")+' aria-label="Monter '+esc(ex.name)+'">↑</button>'+
+          '<button type="button" data-act="down"'+(i===custom.length-1?" disabled":"")+' aria-label="Descendre '+esc(ex.name)+'">↓</button>'+
+          '<button type="button" data-act="dup" aria-label="Dupliquer '+esc(ex.name)+'">⧉</button>'+
+          '<button type="button" data-act="del" class="del" aria-label="Retirer '+esc(ex.name)+'">✕</button>'+
+        '</span></div>'+
+        '<div class="custom-controls">'+
+          '<div class="ctl-group"><span>Effort</span><div class="type-seg" role="group" aria-label="Type d’effort pour '+esc(ex.name)+'">'+
+            '<button type="button" data-act="type-reps" class="'+(c.type==="reps"?"on":"")+'" aria-pressed="'+(c.type==="reps")+'">Répétitions</button>'+
+            '<button type="button" data-act="type-time" class="'+(c.type==="time"?"on":"")+'" aria-pressed="'+(c.type==="time")+'">Secondes</button>'+
+          '</div></div>'+
+          '<div class="ctl-group"><span>'+(c.type==="reps" ? "Nombre de répétitions" : "Durée en secondes")+'</span>'+
+            '<div class="stepper"><button type="button" data-act="dose-minus" aria-label="Diminuer l’effort">−</button>'+
+            '<input type="number" data-field="dose" value="'+c.value+'" min="'+(c.type==="reps"?1:5)+'" max="'+(c.type==="reps"?200:600)+'" step="'+(c.type==="reps"?1:5)+'" inputmode="numeric" aria-label="'+(c.type==="reps"?"Répétitions":"Secondes")+' pour '+esc(ex.name)+'">'+
+            '<button type="button" data-act="dose-plus" aria-label="Augmenter l’effort">+</button>'+
+            '<span class="unit">'+(c.type==="reps"?"reps":"s")+'</span></div></div>'+
+          '<div class="ctl-group"><span>Pause après</span>'+
+            '<div class="stepper"><button type="button" data-act="rest-minus" aria-label="Pause plus courte">−</button>'+
+            '<input type="number" data-field="rest" value="'+c.rest+'" min="0" max="300" step="5" inputmode="numeric" aria-label="Pause après '+esc(ex.name)+' en secondes">'+
+            '<button type="button" data-act="rest-plus" aria-label="Pause plus longue">+</button>'+
+            '<span class="unit">s</span></div></div>'+
+        '</div></div>';
+    }).join("");
+    scanFigures();
+  }
+  renderSummary();
+  $("customStart").disabled = !custom.length;
+  $("customClear").disabled = !custom.length;
+  $("applyRest").disabled = !custom.length;
+}
+$("customList").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]"); if(!b || b.disabled) return;
+  var row = b.closest("[data-uid]"); if(!row) return;
+  var uid = parseInt(row.dataset.uid, 10);
+  var i = -1;
+  custom.forEach(function(c, j){ if(c.uid===uid) i = j; });
+  if(i < 0) return;
+  var c = custom[i], act = b.dataset.act, counts = false;
+  if(act==="up" && i>0){ custom.splice(i,1); custom.splice(i-1,0,c); }
+  else if(act==="down" && i<custom.length-1){ custom.splice(i,1); custom.splice(i+1,0,c); }
+  else if(act==="dup"){ custom.splice(i+1,0,{uid:++customUid, key:c.key, type:c.type, value:c.value, rest:c.rest}); counts = true; }
+  else if(act==="del"){ custom.splice(i,1); counts = true; }
+  else if(act==="type-reps" && c.type!=="reps"){ c.type = "reps"; c.value = Math.max(1, Math.round(c.value/3)); }
+  else if(act==="type-time" && c.type!=="time"){ c.type = "time"; c.value = Math.max(5, Math.round(c.value*3/5)*5); }
+  else if(act==="dose-minus") c.value -= (c.type==="reps" ? 1 : 5);
+  else if(act==="dose-plus") c.value += (c.type==="reps" ? 1 : 5);
+  else if(act==="rest-minus") c.rest -= 5;
+  else if(act==="rest-plus") c.rest += 5;
+  else return;
+  clampDose(c);
+  syncCustom(counts);
+  var again = $("customList").querySelector('[data-uid="'+uid+'"] [data-act="'+act+'"]');
+  if(again && !again.disabled) again.focus({preventScroll:true});
+});
+$("customList").addEventListener("change", function(e){
+  var input = e.target.closest("input[data-field]"); if(!input) return;
+  var row = input.closest("[data-uid]"); if(!row) return;
+  var uid = parseInt(row.dataset.uid, 10);
+  var c = custom.filter(function(x){return x.uid===uid})[0]; if(!c) return;
+  var v = parseInt(input.value, 10);
+  if(isNaN(v)) v = input.dataset.field==="dose" ? c.value : c.rest;
+  if(input.dataset.field==="dose") c.value = v; else c.rest = v;
+  clampDose(c);
+  syncCustom(false);
+});
+function renderSettings(){
+  $("roundsVal").textContent = customRounds;
+  $("roundRestVal").textContent = customRoundRest+" s";
+  $("defaultRestVal").textContent = customDefaultRest+" s";
+  $("roundRestSetting").classList.toggle("dim", customRounds<2);
+  Array.prototype.forEach.call($("roundRestSetting").querySelectorAll("button"), function(b){
+    b.disabled = customRounds<2;
+  });
+}
+$("customSettings").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-setting]"); if(!b || b.disabled) return;
+  var dir = parseInt(b.dataset.dir, 10);
+  if(b.dataset.setting==="rounds") customRounds = Math.min(6, Math.max(1, customRounds+dir));
+  if(b.dataset.setting==="roundRest") customRoundRest = Math.min(300, Math.max(0, customRoundRest+dir*5));
+  if(b.dataset.setting==="defaultRest") customDefaultRest = Math.min(300, Math.max(0, customDefaultRest+dir*5));
+  renderSettings(); renderSummary(); renderTray();
+});
+$("applyRest").addEventListener("click", function(){
+  custom.forEach(function(c){ c.rest = customDefaultRest; });
+  syncCustom(false);
+});
+$("customTitle").addEventListener("input", renderTray);
+$("customClear").addEventListener("click", function(){ custom = []; syncCustom(true); });
+$("customStart").addEventListener("click", function(){
+  if(!custom.length) return;
+  startWorkout(customWorkout(), 1);
+});
+
 function renderTray(){
   var tray = $("tray");
   tray.classList.toggle("show", custom.length>0);
   if(custom.length){
-    var names = custom.map(function(k){return EXOS[k].name});
-    $("trayTitle").textContent = "Ta séance : "+names.join(" · ");
-    var secs = custom.reduce(function(s,k){
-      var d = EXOS[k].dose;
-      return s + (d.type==="time" ? d.value : d.value*3) + 15;
-    }, 0);
-    $("traySub").textContent = custom.length+" exercice"+(custom.length>1?"s":"")+" · ≈ "+Math.max(1,Math.round(secs/60))+" min · repos 15 s";
+    var title = $("customTitle").value.trim();
+    $("trayTitle").textContent = title || "Ta séance personnalisée";
+    $("traySub").textContent = custom.length+" exercice"+(custom.length>1?"s":"")+
+      " · "+customRounds+" tour"+(customRounds>1?"s":"")+
+      " · ≈ "+estSeconds(customWorkout(), 1)+" min — "+
+      custom.map(function(c){return EXOS[c.key].name}).join(" · ");
   }
 }
-$("trayClear").addEventListener("click", function(){ custom = []; renderLibrary(); renderTray(); });
+$("trayClear").addEventListener("click", function(){ custom = []; syncCustom(true); });
+$("trayEdit").addEventListener("click", function(){
+  $("perso").scrollIntoView({behavior:REDUCED_MOTION ? "auto" : "smooth", block:"start"});
+});
 $("trayStart").addEventListener("click", function(){
   if(!custom.length) return;
-  startWorkout({id:"custom", title:"Séance sur mesure", rounds:1, rest:15, steps:custom.slice()}, 1);
+  startWorkout(customWorkout(), 1);
 });
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+    $("tray").classList.toggle("tray-hidden", entries[0].isIntersecting);
+  }, {threshold:0.1}).observe($("perso"));
+}
+renderPicker(); renderCustomList(); renderSettings(); renderTray();
 
 /* ---------- Fiche exercice : mouvement en grand + pas à pas ---------- */
 var exoKey = null;
@@ -989,29 +1379,30 @@ $("exoSlow").addEventListener("click", function(){
 });
 $("exoAdd").addEventListener("click", function(){
   if(!exoKey) return;
-  custom.push(exoKey);
-  renderLibrary(); renderTray();
+  addCustom(exoKey);
   this.textContent = "✓ Ajouté à ta séance";
 });
 
 /* ---------- Semaine type ---------- */
-(function renderWeek(){
+function renderWeek(){
   var todayIdx = (new Date().getDay()+6)%7;
   var grid = $("weekGrid");
+  grid.innerHTML = "";
   WEEK.forEach(function(d,i){
     var el = document.createElement("div");
     el.className = "day"+(i===todayIdx?" today":"")+(d.workout?"":" rest");
     var w = d.workout ? byId(d.workout) : null;
     el.innerHTML =
       '<span class="dname">'+d.day+(i===todayIdx?" · aujourd'hui":"")+'</span>'+
-      '<h3>'+(w?esc(w.title):"Repos")+'</h3><p>'+esc(d.note)+(w?"<br>≈ "+estSeconds(w)+" min":"")+'</p>'+
+      '<h3>'+(w?esc(w.title):"Repos")+'</h3><p>'+esc(d.note)+(w?"<br>≈ "+estSeconds(w, difficulty.factor)+" min":"")+'</p>'+
       (w ? '<button type="button" data-week="'+w.id+'">▶ Lancer</button>' : '<button type="button" disabled style="opacity:.55">Jour off</button>');
     grid.appendChild(el);
   });
   grid.querySelectorAll("[data-week]").forEach(function(b){
-    b.addEventListener("click", function(){ startWorkout(byId(b.dataset.week), 1); });
+    b.addEventListener("click", function(){ startWorkout(byId(b.dataset.week), difficulty.factor); });
   });
-})();
+}
+renderWeek();
 
 /* ---------- Lecteur de séance ---------- */
 var P = {
@@ -1022,19 +1413,24 @@ var P = {
 var sessionDone = 0;
 
 function buildQueue(w, factor){
-  var q = [{kind:"prep", name:"Prépare-toi", key:w.steps[0], seconds:5,
+  var q = [{kind:"prep", name:"Prépare-toi", key:keyOfStep(w.steps[0]), seconds:5,
             cue:"Place-toi, respire — le bonhomme te montre le premier mouvement."}];
   for(var r=1; r<=w.rounds; r++){
-    w.steps.forEach(function(k, i){
-      var ex = EXOS[k], d = scaledDose(ex.dose, factor);
+    w.steps.forEach(function(step, i){
+      var k = keyOfStep(step), ex = EXOS[k], d = doseOfStep(step, factor);
       q.push({kind:"exo", key:k, name:ex.name, cue:ex.cue,
               dose:d, round:r, rounds:w.rounds});
       var isLast = (r===w.rounds && i===w.steps.length-1);
       if(!isLast){
-        var nextKey = (i+1<w.steps.length) ? w.steps[i+1] : w.steps[0];
-        q.push({kind:"rest", name:"Repos", key:nextKey, seconds:w.rest,
-                cue:"Souffle, secoue les bras. Regarde le bonhomme : c'est le prochain mouvement.",
-                nextName:EXOS[nextKey].name});
+        var restSec = (i===w.steps.length-1)
+          ? (w.roundRest!=null ? w.roundRest : w.rest)
+          : restOfStep(step, w);
+        if(restSec>0){
+          var nextKey = keyOfStep(i+1<w.steps.length ? w.steps[i+1] : w.steps[0]);
+          q.push({kind:"rest", name:"Repos", key:nextKey, seconds:restSec,
+                  cue:"Souffle, secoue les bras. Regarde le bonhomme : c’est le prochain mouvement.",
+                  nextName:EXOS[nextKey].name});
+        }
       }
     });
   }
