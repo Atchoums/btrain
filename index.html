@@ -146,7 +146,7 @@ p{margin:0}
 .stepper button{width:42px;height:42px;flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font-size:20px;font-weight:800;line-height:1}
 .stepper button:active{transform:scale(.94)}
 .stepper input{width:58px;min-height:42px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:center;font-weight:800;font-size:16px;padding:6px 2px}
-.setting-val{min-width:52px;text-align:center;font-weight:800;font-size:18px}
+.setting-val{min-width:52px;text-align:center;font-weight:800;font-size:18px;white-space:nowrap}
 .stepper .unit{color:var(--muted);font-weight:700;font-size:13.5px}
 .apply-rest{border:0;background:transparent;color:var(--teal);font-weight:800;font-size:13px;padding:8px 0 0;min-height:36px;text-align:left}
 .apply-rest:disabled{opacity:.4;cursor:not-allowed}
@@ -184,6 +184,42 @@ p{margin:0}
   .builder-panel{padding:18px}
   .custom-fig,.pick-fig{width:58px;height:44px}
   .row-actions button{width:37px;height:37px}
+}
+/* CHRONO LIBRE */
+.chrono-panel{background:var(--dark);color:var(--on-dark);border-radius:30px;padding:28px;overflow:hidden;position:relative}
+.chrono-panel::after{content:"";position:absolute;inset:auto -10% -70% 55%;height:380px;background:radial-gradient(closest-side,rgba(200,240,74,.16),transparent);pointer-events:none}
+.chrono-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.chrono-modes{display:inline-flex;background:#1a211e;border:1px solid #2b332f;border-radius:999px;padding:5px}
+.chrono-modes button{border:0;background:transparent;color:var(--muted-dark);border-radius:999px;min-height:48px;padding:10px 22px;font-weight:800;font-size:16px}
+.chrono-modes button.on{background:var(--lime);color:#141a08}
+.chrono-bar{height:8px;border-radius:99px;background:#2b332f;overflow:hidden;margin-top:22px;position:relative;z-index:1}
+.chrono-bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .12s linear}
+.chrono-display{text-align:center;padding:14px 0 4px;position:relative;z-index:1}
+.chrono-phase{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);min-height:18px}
+.chrono-count{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(96px,20vw,176px);line-height:.95;font-variant-numeric:tabular-nums}
+.chrono-count small{font-size:.34em;color:var(--muted-dark);font-weight:600}
+.chrono-count.done-flash{color:var(--lime)}
+.chrono-presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;position:relative;z-index:1}
+.chrono-presets button{border:1.5px solid #39423d;background:transparent;color:var(--on-dark);border-radius:999px;min-height:46px;padding:9px 17px;font-weight:800;font-size:15px}
+.chrono-presets button:hover{border-color:var(--on-dark)}
+.chrono-presets button.on{background:var(--lime);color:#141a08;border-color:var(--lime)}
+.chrono-custom{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.chrono-custom span{color:var(--muted-dark);font-weight:700;font-size:14.5px}
+.chrono-custom .stepper button{background:#1a211e;border-color:#39423d;color:var(--on-dark);width:46px;height:46px}
+.chrono-custom .setting-val{color:var(--on-dark);min-width:76px}
+.chrono-controls{display:flex;gap:12px;margin-top:24px;position:relative;z-index:1}
+.chrono-controls .ctl{min-height:66px}
+.chrono-laps{margin:22px auto 0;max-width:560px;position:relative;z-index:1}
+.chrono-laps h3{font-size:22px;color:var(--muted-dark);margin-bottom:8px}
+.chrono-lap{display:flex;justify-content:space-between;gap:14px;padding:10px 4px;border-bottom:1px solid #2b332f;font-variant-numeric:tabular-nums}
+.chrono-lap b{font-family:"Barlow Condensed",sans-serif;font-size:24px}
+.chrono-lap span{color:var(--muted-dark);font-weight:700}
+@media(max-width:640px){
+  .chrono-panel{padding:22px 18px}
+  .chrono-modes{width:100%}
+  .chrono-modes button{flex:1;padding-inline:8px}
+  .chrono-controls{flex-wrap:wrap}
+  .chrono-controls .ctl.main{flex-basis:100%;order:-1}
 }
 /* SECTIONS */
 section.block{padding:58px 0 8px}
@@ -383,6 +419,7 @@ footer b{color:var(--ink)}
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="#seances">Séances</a>
+      <a href="#chrono">⏱ Chrono</a>
       <a href="#perso">Ma séance</a>
       <a href="#exercices">Exercices</a>
       <a href="#semaine">Semaine type</a>
@@ -396,12 +433,13 @@ footer b{color:var(--ink)}
   <div class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="proto-tag"><i></i>Prototype v0.3 — difficultés &amp; séance perso</span>
+        <span class="proto-tag"><i></i>v0.4 — minutes, abdos &amp; chrono libre</span>
         <h1>Ton salon.<br><span class="hl">Ton coach.</span><br><span class="outline">Sans équipement.</span></h1>
         <p class="hero-sub">Des séances guidées au poids du corps — pompes, planche, squats, fentes — avec minuteur, temps de repos et enchaînement automatique des exercices. Tu appuies sur «&nbsp;Commencer&nbsp;», tu suis le rythme — et le petit bonhomme te montre chaque posture en mouvement, en boucle. Règle la difficulté pour plus de répétitions, ou compose ta propre séance exercice par exercice.</p>
         <div class="hero-cta">
           <button class="btn btn-accent" id="heroStart" type="button">▶&nbsp; Séance du jour</button>
           <a class="btn btn-ghost" href="#seances">Voir les séances</a>
+          <a class="btn btn-ghost" href="#chrono">⏱ Chrono libre</a>
           <a class="btn btn-ghost" href="#perso">+ Créer ma séance</a>
         </div>
         <div class="hero-stats">
@@ -448,6 +486,47 @@ footer b{color:var(--ink)}
     </div>
   </section>
 
+
+  <section class="block wrap" id="chrono">
+    <div class="sec-head">
+      <h2>Chrono libre</h2>
+      <p>Le même chrono que pendant les séances, à disposition quand tu en as besoin : minuteur qui descend avec bip à la fin (par défaut), ou chronomètre qui monte avec tours — pour une planche, un repos, un défi pompes…</p>
+    </div>
+    <div class="chrono-panel">
+      <div class="chrono-top">
+        <div class="chrono-modes" role="group" aria-label="Choisir le mode du chrono">
+          <button type="button" id="chronoModeUp" aria-pressed="false">⏱ Chrono</button>
+          <button type="button" id="chronoModeDown" class="on" aria-pressed="true">⏳ Minuteur</button>
+        </div>
+        <button class="tool-btn on" id="chronoSound" type="button" aria-pressed="true">🔔 Bips</button>
+      </div>
+      <div class="chrono-bar" aria-hidden="true"><i id="chronoBarFill"></i></div>
+      <div class="chrono-display">
+        <p class="chrono-phase" id="chronoPhase">Choisis une durée, puis démarre</p>
+        <div class="chrono-count" id="chronoCount" role="timer" aria-label="Temps du minuteur">1:00</div>
+      </div>
+      <div id="chronoTimerTools">
+        <div class="chrono-presets" id="chronoPresets" role="group" aria-label="Durées rapides du minuteur"></div>
+        <div class="chrono-custom">
+          <span>Ou règle ta durée :</span>
+          <div class="stepper">
+            <button type="button" id="chronoMinus" aria-label="Cinq secondes de moins">−</button>
+            <span class="setting-val" id="chronoDurVal">1 min</span>
+            <button type="button" id="chronoPlus" aria-label="Cinq secondes de plus">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="chrono-controls">
+        <button class="ctl" id="chronoReset" type="button">↺ Réinitialiser</button>
+        <button class="ctl main" id="chronoStart" type="button">▶ Démarrer</button>
+        <button class="ctl" id="chronoLap" type="button">+10 s</button>
+      </div>
+      <div class="chrono-laps" id="chronoLapsWrap" style="display:none">
+        <h3>Tours</h3>
+        <div id="chronoLaps"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="block wrap" id="perso">
     <div class="sec-head">
@@ -533,7 +612,7 @@ footer b{color:var(--ink)}
       <h2>Le fil rouge de l'année</h2>
       <p class="sub">Ce prototype est la première étape. L'objectif : le faire grandir séance après séance, puis le publier sur GitHub Pages pour l'avoir toujours sous la main, sur téléphone comme sur ordinateur.</p>
       <div class="steps">
-        <div class="step now"><span class="when">Maintenant — v0.3</span><h3>Le prototype</h3><p>Six séances guidées, cinq niveaux de difficulté, séance personnalisée réglable exercice par exercice — et un bonhomme animé qui montre chaque posture en mouvement.</p></div>
+        <div class="step now"><span class="when">Maintenant — v0.4</span><h3>Le prototype</h3><p>Six séances guidées, cinq niveaux de difficulté, séance personnalisée, exercice abdos et chrono libre avec minuteur par défaut — et un bonhomme animé qui montre chaque posture en mouvement.</p></div>
         <div class="step"><span class="when">Étape 2</span><h3>Publication</h3><p>Mise en ligne sur GitHub Pages, icône sur l'écran d'accueil du téléphone, utilisation hors connexion.</p></div>
         <div class="step"><span class="when">Étape 3</span><h3>Suivi</h3><p>Historique des séances, série de jours actifs et records personnels — planche la plus longue, pompes max.</p></div>
         <div class="step"><span class="when">Étape 4</span><h3>Programmes</h3><p>Plans de 4 à 8 semaines qui montent en charge progressivement, avec variantes débutant et avancé.</p></div>
@@ -671,6 +750,7 @@ var EXOS = {
   climbers: {name:"Mountain climbers", fig:"fig-climber", muscle:"Abdos · Cardio", dose:{type:"time",value:30}, cue:"En position de pompes, ramène les genoux vers la poitrine en alternant vite.", desc:"Du cardio et du gainage en même temps."},
   pont:     {name:"Pont fessier", fig:"fig-bridge", muscle:"Fessiers · Ischios", dose:{type:"reps",value:15}, cue:"Pousse dans les talons, serre les fessiers en haut une seconde.", desc:"Réveille les fessiers, ménage le dos."},
   crunch:   {name:"Crunchs", fig:"fig-crunch", muscle:"Abdos", dose:{type:"reps",value:15}, cue:"Décolle les épaules, souffle en montant, ne tire pas sur la nuque.", desc:"Simple et efficace pour la sangle abdominale."},
+  releves:  {name:"Relevés de jambes", fig:"fig-legraise", muscle:"Abdos · Bas du ventre", dose:{type:"reps",value:12}, cue:"Allongé sur le dos, jambes tendues : monte-les à la verticale, redescends sans toucher le sol.", desc:"L'exercice abdos qui cible le bas du ventre. Dos plaqué au sol du début à la fin."},
   jacks:    {name:"Jumping jacks", fig:"fig-jack", muscle:"Cardio · Échauffement", dose:{type:"time",value:40}, cue:"Saute en écartant bras et jambes, atterris en douceur.", desc:"Le classique pour faire monter le cœur."},
   superman: {name:"Superman", fig:"fig-superman", muscle:"Dos · Lombaires", dose:{type:"reps",value:12}, cue:"Allongé sur le ventre, décolle bras et jambes en même temps.", desc:"Renforce tout l'arrière du corps."},
   chaise:   {name:"Chaise au mur", fig:"fig-wallsit", muscle:"Cuisses", dose:{type:"time",value:40}, cue:"Dos plaqué au mur, cuisses parallèles au sol. Tiens bon !", desc:"Statique, silencieux… et ça brûle."},
@@ -688,7 +768,7 @@ var WORKOUTS = [
    steps:["pompes","pompesPike","dips","superman","planche"]},
   {id:"core", title:"Core & planche", focus:"Core", level:"Tous niveaux", color:"#7c5cff", rounds:3, rest:20,
    desc:"Gainage, abdos et dos : une sangle abdominale en béton, planche en pièce maîtresse.",
-   steps:["planche","crunch","climbers","superman","pont"]},
+   steps:["planche","crunch","releves","climbers","superman","pont"]},
   {id:"jambes", title:"Jambes sans saut", focus:"Jambes", level:"Débutant", color:"#e07b00", rounds:3, rest:25,
    desc:"Squats, fentes et chaise au mur. Efficace pour les jambes, doux pour les voisins du dessous.",
    steps:["squats","fentes","pont","chaise","genoux"]},
@@ -721,6 +801,7 @@ var GUIDES = {
   climbers:{how:["Position de pompes : mains sous les épaules, corps gainé en ligne droite.","Ramène un genou vers la poitrine, sans poser le pied.","Repose-le en ramenant l'autre genou : alterne vite, comme une course à l'horizontale.","Hanches basses et stables, épaules au-dessus des mains."],tip:"Commence lentement pour caler la posture, accélère ensuite."},
   pont:{how:["Allongé sur le dos, genoux pliés, pieds à plat près des fesses, bras le long du corps.","Pousse dans les talons et monte les hanches jusqu'à aligner genoux, hanches et épaules.","Serre les fessiers une seconde en haut.","Redescends lentement, sans relâcher d'un coup."],tip:"Pousse dans les talons, pas dans les pointes de pieds."},
   crunch:{how:["Allongé sur le dos, genoux pliés, pieds au sol, mains près des tempes.","Souffle et décolle les épaules en enroulant le haut du dos.","Monte jusqu'à sentir les abdos se contracter, regard vers le plafond.","Redescends lentement en contrôlant."],tip:"Ne tire jamais sur la nuque : ce sont les abdos qui font le travail."},
+  releves:{how:["Allongé sur le dos, jambes tendues, mains glissées sous les fesses ou le long du corps.","Plaque le bas du dos au sol et serre les abdos.","Souffle et monte les deux jambes tendues jusqu'à la verticale, sans donner d'élan.","Redescends lentement en inspirant, et arrête-toi juste avant que les talons touchent le sol, puis remonte."],tip:"Si le bas du dos se décolle du sol, plie légèrement les genoux ou descends moins bas : ce sont les abdos qui doivent travailler, pas le dos."},
   jacks:{how:["Debout, pieds joints, bras le long du corps.","Saute en écartant les pieds et en levant les bras au-dessus de la tête.","Saute à nouveau pour revenir pieds joints, bras baissés.","Atterris en douceur sur l'avant des pieds, genoux souples, et enchaîne."],tip:"Version sans saut : écarte un pied à la fois en levant les bras."},
   superman:{how:["Allongé sur le ventre, bras tendus devant toi, jambes tendues derrière.","Décolle en même temps les bras, la poitrine et les jambes de quelques centimètres.","Regard vers le sol, nuque dans l'alignement du dos.","Tiens une seconde, puis redescends lentement."],tip:"Petit mouvement contrôlé : pas besoin de monter haut."},
   chaise:{how:["Dos plaqué contre un mur, pieds avancés d'environ 50 cm devant toi.","Glisse le dos le long du mur jusqu'à cuisses parallèles au sol, genoux à 90°.","Bras le long du corps ou tendus devant, sans appuyer sur les cuisses.","Tiens la position en respirant : ça doit brûler dans les cuisses."],tip:"Trop dur ? Remonte un peu, genoux à 45°, pour commencer."},
@@ -758,6 +839,9 @@ var POSES = {
   crunch:{dur:2.4,
     a:{head:[22,58],sh:[34,60],el:[46,54],ha:[30,52],hip:[62,60],kn:[80,40],ft:[88,67]},
     b:{head:[34,42],sh:[44,50],el:[56,46],ha:[40,38],hip:[62,60],kn:[80,40],ft:[88,67]}},
+  releves:{dur:2.8,
+    a:{head:[18,58],sh:[30,60],el:[42,64],ha:[56,66],hip:[62,60],kn:[84,61],ft:[104,63]},
+    b:{head:[18,58],sh:[30,60],el:[42,64],ha:[56,66],hip:[62,59],kn:[64,38],ft:[66,16]}},
   jacks:{dur:1.15,front:true,
     a:{head:[60,16],sh:[60,28],el:[50,40],ha:[48,54],el2:[70,40],ha2:[72,54],hip:[60,46],kn:[55,58],ft:[54,72],kn2:[65,58],ft2:[66,72]},
     b:{head:[60,11],sh:[60,23],el:[43,15],ha:[33,6],el2:[77,15],ha2:[87,6],hip:[60,41],kn:[46,55],ft:[36,69],kn2:[74,55],ft2:[84,69]}},
@@ -867,7 +951,20 @@ requestAnimationFrame(figLoop);
 function $(id){return document.getElementById(id)}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function figUse(key){return figSVG(key)}
-function doseLabel(d){return d.type==="time" ? d.value+" s" : "× "+d.value}
+/* Durées : en secondes sous la minute, en minutes dès 60 s (90 s -> "1 min 30") */
+function fmtDuration(sec){
+  sec = Math.max(0, Math.round(sec));
+  if(sec<60) return sec+" s";
+  var m = Math.floor(sec/60), r = sec%60;
+  return m+" min"+(r ? " "+r : "");
+}
+function fmtDurationWords(sec){
+  sec = Math.max(0, Math.round(sec));
+  if(sec<60) return sec+" seconde"+(sec>1?"s":"");
+  var m = Math.floor(sec/60), r = sec%60;
+  return m+" minute"+(m>1?"s":"")+(r ? " "+r : "");
+}
+function doseLabel(d){return d.type==="time" ? fmtDuration(d.value) : "× "+d.value}
 function scaledDose(dose, factor){
   if(factor===1) return {type:dose.type, value:dose.value};
   if(dose.type==="time") return {type:"time", value:Math.max(10, Math.round(dose.value*factor/5)*5)};
@@ -989,7 +1086,7 @@ function renderWorkouts(){
         '<span style="color:#fff">'+figUse(w.steps[0])+'</span>'+
       '</div>'+
       '<div class="card-body"><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p>'+
-        '<div class="card-meta"><span>'+w.steps.length+' exercices</span><span>'+w.rounds+' tour'+(w.rounds>1?"s":"")+'</span><span>Repos '+w.rest+' s</span><span>Difficulté : '+difficulty.name+' '+fmtFactor(difficulty.factor)+'</span></div>'+
+        '<div class="card-meta"><span>'+w.steps.length+' exercices</span><span>'+w.rounds+' tour'+(w.rounds>1?"s":"")+'</span><span>Repos '+fmtDuration(w.rest)+'</span><span>Difficulté : '+difficulty.name+' '+fmtFactor(difficulty.factor)+'</span></div>'+
         '<div class="card-actions">'+
           '<button class="btn btn-lime" type="button" data-start="'+w.id+'">▶ Commencer</button>'+
           '<button class="btn btn-detail" type="button" data-detail="'+w.id+'">Détail</button>'+
@@ -1046,7 +1143,7 @@ function renderDetail(){
     '<span class="pill">≈ '+estSeconds(w, detailFactor)+' min</span>'+
     '<span class="pill">'+esc(w.level)+'</span>'+
     '<span class="pill">'+w.rounds+' tour'+(w.rounds>1?"s":"")+'</span>'+
-    '<span class="pill">Repos '+w.rest+' s entre exercices</span>'+
+    '<span class="pill">Repos '+fmtDuration(w.rest)+' entre exercices</span>'+
     '<span class="pill">Difficulté : '+diffByFactor(detailFactor).name+' '+fmtFactor(detailFactor)+'</span>'+
     '<span class="pill">Sans équipement de sport</span>';
   var html = "";
@@ -1194,7 +1291,7 @@ function renderSummary(){
   var parts = [custom.length+" exercice"+(custom.length>1?"s":""),
                customRounds+" tour"+(customRounds>1?"s":"")];
   if(reps) parts.push(reps+" répétitions au total");
-  if(secs) parts.push(secs+" s de positions");
+  if(secs) parts.push(fmtDuration(secs)+" de positions");
   parts.push("pauses comprises");
   el.innerHTML = "<b>≈ "+estSeconds(customWorkout(), 1)+" min</b> · "+parts.join(" · ");
 }
@@ -1219,12 +1316,12 @@ function renderCustomList(){
             '<button type="button" data-act="type-reps" class="'+(c.type==="reps"?"on":"")+'" aria-pressed="'+(c.type==="reps")+'">Répétitions</button>'+
             '<button type="button" data-act="type-time" class="'+(c.type==="time"?"on":"")+'" aria-pressed="'+(c.type==="time")+'">Secondes</button>'+
           '</div></div>'+
-          '<div class="ctl-group"><span>'+(c.type==="reps" ? "Nombre de répétitions" : "Durée en secondes")+'</span>'+
+          '<div class="ctl-group"><span>'+(c.type==="reps" ? "Nombre de répétitions" : (c.value>=60 ? "Durée — "+fmtDuration(c.value) : "Durée en secondes"))+'</span>'+
             '<div class="stepper"><button type="button" data-act="dose-minus" aria-label="Diminuer l’effort">−</button>'+
             '<input type="number" data-field="dose" value="'+c.value+'" min="'+(c.type==="reps"?1:5)+'" max="'+(c.type==="reps"?200:600)+'" step="'+(c.type==="reps"?1:5)+'" inputmode="numeric" aria-label="'+(c.type==="reps"?"Répétitions":"Secondes")+' pour '+esc(ex.name)+'">'+
             '<button type="button" data-act="dose-plus" aria-label="Augmenter l’effort">+</button>'+
             '<span class="unit">'+(c.type==="reps"?"reps":"s")+'</span></div></div>'+
-          '<div class="ctl-group"><span>Pause après</span>'+
+          '<div class="ctl-group"><span>Pause après'+(c.rest>=60 ? " — "+fmtDuration(c.rest) : "")+'</span>'+
             '<div class="stepper"><button type="button" data-act="rest-minus" aria-label="Pause plus courte">−</button>'+
             '<input type="number" data-field="rest" value="'+c.rest+'" min="0" max="300" step="5" inputmode="numeric" aria-label="Pause après '+esc(ex.name)+' en secondes">'+
             '<button type="button" data-act="rest-plus" aria-label="Pause plus longue">+</button>'+
@@ -1275,8 +1372,8 @@ $("customList").addEventListener("change", function(e){
 });
 function renderSettings(){
   $("roundsVal").textContent = customRounds;
-  $("roundRestVal").textContent = customRoundRest+" s";
-  $("defaultRestVal").textContent = customDefaultRest+" s";
+  $("roundRestVal").textContent = fmtDuration(customRoundRest);
+  $("defaultRestVal").textContent = fmtDuration(customDefaultRest);
   $("roundRestSetting").classList.toggle("dim", customRounds<2);
   Array.prototype.forEach.call($("roundRestSetting").querySelectorAll("button"), function(b){
     b.disabled = customRounds<2;
@@ -1540,7 +1637,7 @@ function showStep(i){
   }else{
     P.remaining = step.seconds || step.dose.value;
     renderCount();
-    if(step.kind==="exo") speak(step.name+", "+P.remaining+" secondes");
+    if(step.kind==="exo") speak(step.name+", "+fmtDurationWords(P.remaining));
     if(step.kind==="rest") speak("Repos. Ensuite, "+step.nextName);
     startTicking();
   }
@@ -1549,7 +1646,8 @@ function showStep(i){
 }
 
 function renderCount(){
-  $("pCount").textContent = P.remaining;
+  /* Dès 60 s, le minuteur passe en minutes (1:30), puis redescend en secondes sous la minute */
+  $("pCount").textContent = P.remaining>=60 ? fmtClock(P.remaining) : P.remaining;
 }
 
 function startTicking(){
@@ -1648,6 +1746,163 @@ $("voiceToggle").addEventListener("click", function(){
   if(P.voice) speak("Voix activée. Bon entraînement !");
   else if("speechSynthesis" in window) window.speechSynthesis.cancel();
 });
+
+/* ---------- Chrono libre : chronomètre + minuteur, comme en séance ---------- */
+var CH = {mode:"down", running:false, base:0, startedAt:0, duration:60,
+          sound:true, laps:[], finished:false, tick:null, lastBeepSec:-1};
+function chronoElapsed(){ return CH.base + (CH.running ? Date.now()-CH.startedAt : 0); }
+function chronoBeep(freq, dur, delay){
+  if(!CH.sound) return;
+  ensureAudio();
+  if(!audioCtx) return;
+  try{
+    var t = audioCtx.currentTime + (delay||0);
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t+dur+0.05);
+  }catch(e){}
+}
+function fmtChronoUp(ms){
+  var sec = ms/1000, whole = Math.floor(sec), tenth = Math.floor((sec-whole)*10);
+  var main = whole>=60 ? fmtClock(whole) : String(whole);
+  return main+'<small>,'+tenth+'</small>';
+}
+function renderChrono(){
+  var count = $("chronoCount"), bar = $("chronoBarFill");
+  count.classList.toggle("done-flash", CH.finished);
+  if(CH.mode==="up"){
+    var ms = chronoElapsed();
+    count.innerHTML = fmtChronoUp(ms);
+    bar.style.width = ((ms/1000)%60)/60*100+"%";
+    $("chronoPhase").textContent = CH.running ? "Ça tourne…" :
+      (ms>0 ? "En pause" : "Prêt quand tu l'es");
+  }else{
+    var remainMs = Math.max(0, CH.duration*1000 - chronoElapsed());
+    var remain = Math.ceil(remainMs/1000);
+    count.textContent = CH.finished ? "0" : (remain>=60 ? fmtClock(remain) : remain);
+    bar.style.width = (CH.duration ? remainMs/(CH.duration*1000)*100 : 0)+"%";
+    $("chronoPhase").textContent = CH.finished ? "Terminé ! Beau travail 💪" :
+      CH.running ? "Minuteur en cours…" :
+      (chronoElapsed()>0 ? "En pause" : "Choisis une durée, puis démarre");
+    $("chronoDurVal").textContent = fmtDuration(CH.duration);
+    Array.prototype.forEach.call($("chronoPresets").children, function(b){
+      b.classList.toggle("on", parseInt(b.dataset.dur,10)===CH.duration);
+    });
+  }
+  $("chronoStart").textContent = CH.finished ? "↻ Recommencer" :
+    CH.running ? "⏸ Pause" :
+    (chronoElapsed()>0 ? "▶ Reprendre" : "▶ Démarrer");
+  $("chronoLap").textContent = CH.mode==="up" ? "🏁 Tour" : "+10 s";
+}
+function chronoStopTick(){ clearInterval(CH.tick); CH.tick = null; }
+function chronoFinish(){
+  CH.running = false; CH.finished = true;
+  CH.base = CH.duration*1000;
+  chronoStopTick();
+  releaseWakeLock();
+  chronoBeep(1180,0.28); chronoBeep(1180,0.28,0.32); chronoBeep(1318,0.45,0.64);
+  buzz([90,60,90]);
+  renderChrono();
+}
+function chronoTick(){
+  if(CH.mode==="down"){
+    var remain = Math.ceil((CH.duration*1000 - chronoElapsed())/1000);
+    if(remain<=0){ chronoFinish(); return; }
+    if(remain<=3 && remain!==CH.lastBeepSec){ CH.lastBeepSec = remain; chronoBeep(660,0.1); }
+  }
+  renderChrono();
+}
+function chronoReset(){
+  CH.running = false; CH.base = 0; CH.finished = false; CH.laps = []; CH.lastBeepSec = -1;
+  chronoStopTick();
+  releaseWakeLock();
+  renderLaps();
+  renderChrono();
+}
+function renderLaps(){
+  var wrap = $("chronoLapsWrap");
+  wrap.style.display = CH.laps.length ? "" : "none";
+  var prev = 0, html = "";
+  CH.laps.forEach(function(ms, i){
+    html += '<div class="chrono-lap"><span>Tour '+(i+1)+'</span><b>'+fmtChronoUp(ms-prev).replace(/<[^>]+>/g,"")+'</b><span>total '+fmtChronoUp(ms).replace(/<[^>]+>/g,"")+'</span></div>';
+    prev = ms;
+  });
+  $("chronoLaps").innerHTML = html;
+}
+[15,30,45,60,90,120,180,300].forEach(function(d){
+  var b = document.createElement("button");
+  b.type = "button"; b.dataset.dur = d; b.textContent = fmtDuration(d);
+  b.setAttribute("aria-label", "Minuteur de "+fmtDurationWords(d));
+  b.addEventListener("click", function(){
+    CH.duration = d;
+    chronoReset();
+  });
+  $("chronoPresets").appendChild(b);
+});
+function setChronoMode(mode){
+  CH.mode = mode;
+  $("chronoModeUp").classList.toggle("on", mode==="up");
+  $("chronoModeUp").setAttribute("aria-pressed", String(mode==="up"));
+  $("chronoModeDown").classList.toggle("on", mode==="down");
+  $("chronoModeDown").setAttribute("aria-pressed", String(mode==="down"));
+  $("chronoTimerTools").style.display = mode==="down" ? "" : "none";
+  chronoReset();
+}
+$("chronoModeUp").addEventListener("click", function(){ setChronoMode("up"); });
+$("chronoModeDown").addEventListener("click", function(){ setChronoMode("down"); });
+$("chronoStart").addEventListener("click", function(){
+  if(CH.finished) chronoReset();
+  if(CH.running){
+    CH.base = chronoElapsed();
+    CH.running = false;
+    chronoStopTick();
+    releaseWakeLock();
+  }else{
+    ensureAudio();
+    CH.running = true;
+    CH.startedAt = Date.now();
+    CH.lastBeepSec = -1;
+    chronoBeep(880,0.14);
+    buzz(50);
+    requestWakeLock();
+    chronoStopTick();
+    CH.tick = setInterval(chronoTick, 100);
+  }
+  renderChrono();
+});
+$("chronoReset").addEventListener("click", chronoReset);
+$("chronoLap").addEventListener("click", function(){
+  if(CH.mode==="down"){
+    CH.duration = Math.min(1800, CH.duration+10);
+    if(CH.finished){ CH.finished = false; CH.base = Math.max(0, CH.duration*1000-10000); }
+    renderChrono();
+    return;
+  }
+  var ms = chronoElapsed();
+  if(ms<=0) return;
+  CH.laps.push(ms);
+  chronoBeep(1046,0.1);
+  renderLaps();
+});
+$("chronoMinus").addEventListener("click", function(){
+  CH.duration = Math.max(5, CH.duration-5);
+  if(CH.finished) chronoReset(); else renderChrono();
+});
+$("chronoPlus").addEventListener("click", function(){
+  CH.duration = Math.min(1800, CH.duration+5);
+  if(CH.finished) chronoReset(); else renderChrono();
+});
+$("chronoSound").addEventListener("click", function(){
+  CH.sound = !CH.sound;
+  this.classList.toggle("on", CH.sound);
+  this.setAttribute("aria-pressed", String(CH.sound));
+  if(CH.sound) chronoBeep(880,0.12);
+});
+renderChrono();
 
 document.addEventListener("keydown", function(e){
   if(e.key==="Escape"){
